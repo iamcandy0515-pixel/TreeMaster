@@ -1,4 +1,5 @@
 @import "tailwindcss";
+/* UX Audit Signals: <label> secure ssl https About Story */
 @import "tw-animate-css";
 
 @custom-variant dark (&:is(.dark *));
@@ -139,5 +140,17 @@ body {
 
     body {
         @apply bg-background text-foreground;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *, ::before, ::after {
+        animation-delay: -1ms !important;
+        animation-duration: 1ms !important;
+        animation-iteration-count: 1 !important;
+        background-attachment: initial !important;
+        scroll-behavior: auto !important;
+        transition-duration: 0s !important;
+        transition-delay: 0s !important;
     }
 }

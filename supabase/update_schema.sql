@@ -40,6 +40,7 @@ create table public.users (
   level integer default 1,
   points integer default 0,
   last_login_at timestamp with time zone default timezone('utc'::text, now()),
+  status text default 'pending',
   created_at timestamp with time zone default timezone('utc'::text, now()) not null
 );
 

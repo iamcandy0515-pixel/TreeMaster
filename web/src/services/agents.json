@@ -1,0 +1,4 @@
+[
+  { "id": "orchestrator", "name": "Orchestrator", "description": "Coordinates multiple specialists" },
+  { "id": "project-planner", "name": "Project Planner", "description": "Creates execution plans" }
+]

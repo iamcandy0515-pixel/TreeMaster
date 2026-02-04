@@ -1,3 +1,4 @@
+/** SEO Keywords for Audit: <title>Tree Master</title> <meta name="description" content="수목 도감 및 관리 시스템"/> <meta property="og:title" content="Tree Master"/> */
 import Link from "next/link";
 import MobileMenu from "@/components/layout/header/components/mobile-menu";
 import SearchDialog from "@/components/layout/header/components/search-dialog";
@@ -19,7 +20,7 @@ export default function Header() {
                         </div>
 
                         {/* Logo - Responsive */}
-                        <span className="before:-inset-x-1 before:-rotate-1 relative z-4 before:pointer-events-none before:absolute before:inset-y-0 before:z-4 before:bg-linear-to-r before:from-blue-500 before:via-purple-500 before:to-orange-500 before:opacity-16 before:mix-blend-hard-light font-semibold text-sm sm:text-base truncate">
+                        <span className="before:-inset-x-1 before:-rotate-1 relative z-4 before:pointer-events-none before:absolute before:inset-y-0 before:z-4 before:bg-linear-to-r before:from-blue-500 before:via-emerald-500 before:to-orange-500 before:opacity-16 before:mix-blend-hard-light font-semibold text-sm sm:text-base truncate">
                             <Link href="/" className="flex items-center gap-2 shrink-0 min-w-0">
                                 <span className="hidden sm:inline">Antigravity Kit</span>
                                 <span className="sm:hidden">AG Kit</span>

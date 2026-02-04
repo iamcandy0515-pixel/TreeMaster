@@ -1,7 +1,7 @@
 "use client";
 
 import React from 'react';
-import { LayoutDashboard, Trees, ArrowLeftRight, Settings } from 'lucide-react';
+import { LayoutDashboard, Trees, ArrowLeftRight, Settings, MonitorPlay } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
@@ -16,10 +16,11 @@ interface AdminBottomNavProps {
 export function AdminBottomNav({ activeTab = 'dashboard', onTabChange }: AdminBottomNavProps) {
   const pathname = usePathname();
   const navItems = [
-    { id: 'dashboard', label: '대시보드', icon: LayoutDashboard, href: '/admin/dashboard' },
-    { id: 'trees', label: '수목관리', icon: Trees, href: '/admin' },
-    { id: 'analytics', label: '혼돈 관리', icon: ArrowLeftRight, href: '/admin/confusion' },
+    { id: 'dashboard', label: '대시보드', icon: LayoutDashboard, href: '/admin' },
+    { id: 'trees', label: '수목관리', icon: Trees, href: '/admin/trees' },
+    { id: 'analytics', label: '혼동 수목', icon: ArrowLeftRight, href: '/admin/confusion' },
     { id: 'settings', label: '설정', icon: Settings, href: '/admin/settings' },
+    { id: 'user-mode', label: '사용자 화면', icon: MonitorPlay, href: '/' },
   ] as const;
 
   return (

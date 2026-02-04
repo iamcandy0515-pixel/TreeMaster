@@ -1,0 +1,243 @@
+﻿
+D:\TreeMaster\web\src\app\admin\confusion\[id]\page.tsx
+    5:10  warning  'AdminHeader' is defined but never used                                                                                                                                                                                                                                                  @typescript-eslint/no-unused-vars
+    9:3   warning  'Search' is defined but never used                                                                                                                                                                                                                                                       @typescript-eslint/no-unused-vars
+   18:63  warning  'SheetPanel' is defined but never used                                                                                                                                                                                                                                                   @typescript-eslint/no-unused-vars
+   73:17  error    Unexpected any. Specify a different type                                                                                                                                                                                                                                                 @typescript-eslint/no-explicit-any
+  274:65  warning  Using `<img>` could result in slower LCP and higher bandwidth. Consider using `<Image />` from `next/image` or a custom image loader to automatically optimize images. This may incur additional usage or cost from your provider. See: https://nextjs.org/docs/messages/no-img-element  @next/next/no-img-element
+  274:65  warning  img elements must have an alt prop, either with meaningful text, or an empty string for decorative images                                                                                                                                                                                jsx-a11y/alt-text
+
+D:\TreeMaster\web\src\app\admin\confusion\page.tsx
+   7:10  warning  'Button' is defined but never used                                                                                                                                                                                                                                                       @typescript-eslint/no-unused-vars
+  10:3   warning  'Plus' is defined but never used                                                                                                                                                                                                                                                         @typescript-eslint/no-unused-vars
+  13:10  warning  'cn' is defined but never used                                                                                                                                                                                                                                                           @typescript-eslint/no-unused-vars
+  14:8   warning  'Image' is defined but never used                                                                                                                                                                                                                                                        @typescript-eslint/no-unused-vars
+  18:10  warning  'activeTab' is assigned a value but never used                                                                                                                                                                                                                                           @typescript-eslint/no-unused-vars
+  18:21  warning  'setActiveTab' is assigned a value but never used                                                                                                                                                                                                                                        @typescript-eslint/no-unused-vars
+  20:40  error    Unexpected any. Specify a different type                                                                                                                                                                                                                                                 @typescript-eslint/no-explicit-any
+  99:29  warning  Using `<img>` could result in slower LCP and higher bandwidth. Consider using `<Image />` from `next/image` or a custom image loader to automatically optimize images. This may incur additional usage or cost from your provider. See: https://nextjs.org/docs/messages/no-img-element  @next/next/no-img-element
+
+D:\TreeMaster\web\src\app\admin\settings\page.tsx
+   4:27  warning  'Link' is defined but never used              @typescript-eslint/no-unused-vars
+  14:12  warning  'loading' is assigned a value but never used  @typescript-eslint/no-unused-vars
+  44:25  warning  'e' is defined but never used                 @typescript-eslint/no-unused-vars
+
+D:\TreeMaster\web\src\app\admin\sync\page.tsx
+   47:9   warning  'router' is assigned a value but never used  @typescript-eslint/no-unused-vars
+  170:57  error    Unexpected any. Specify a different type     @typescript-eslint/no-explicit-any
+
+D:\TreeMaster\web\src\app\admin\users\page.tsx
+    7:32  warning  'Clock' is defined but never used                                                                                                                                                                                                                                                        @typescript-eslint/no-unused-vars
+    7:39  warning  'Search' is defined but never used                                                                                                                                                                                                                                                       @typescript-eslint/no-unused-vars
+   15:12  warning  'loadingUsers' is assigned a value but never used                                                                                                                                                                                                                                        @typescript-eslint/no-unused-vars
+  149:37  warning  Using `<img>` could result in slower LCP and higher bandwidth. Consider using `<Image />` from `next/image` or a custom image loader to automatically optimize images. This may incur additional usage or cost from your provider. See: https://nextjs.org/docs/messages/no-img-element  @next/next/no-img-element
+  184:49  warning  'e' is defined but never used                                                                                                                                                                                                                                                            @typescript-eslint/no-unused-vars
+
+D:\TreeMaster\web\src\app\api\kna\route.ts
+   2:10  warning  'parseStringPromise' is defined but never used  @typescript-eslint/no-unused-vars
+  30:17  warning  'query' is assigned a value but never used      @typescript-eslint/no-unused-vars
+
+D:\TreeMaster\web\src\app\compare\page.tsx
+    8:10  warning  'Button' is defined but never used        @typescript-eslint/no-unused-vars
+   14:46  error    Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+   50:61  error    Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  207:53  error    Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+
+D:\TreeMaster\web\src\app\docs\agents\page.tsx
+  36:61  error  `'` can be escaped with `&apos;`, `&lsquo;`, `&#39;`, `&rsquo;`  react/no-unescaped-entities
+
+D:\TreeMaster\web\src\app\docs\installation\page.tsx
+  71:64  error  `'` can be escaped with `&apos;`, `&lsquo;`, `&#39;`, `&rsquo;`  react/no-unescaped-entities
+
+D:\TreeMaster\web\src\app\docs\page.tsx
+  40:32  error  `'` can be escaped with `&apos;`, `&lsquo;`, `&#39;`, `&rsquo;`  react/no-unescaped-entities
+  47:25  error  `'` can be escaped with `&apos;`, `&lsquo;`, `&#39;`, `&rsquo;`  react/no-unescaped-entities
+
+D:\TreeMaster\web\src\app\docs\skills\page.tsx
+  57:151  error  `'` can be escaped with `&apos;`, `&lsquo;`, `&#39;`, `&rsquo;`  react/no-unescaped-entities
+  65:133  error  `'` can be escaped with `&apos;`, `&lsquo;`, `&#39;`, `&rsquo;`  react/no-unescaped-entities
+
+D:\TreeMaster\web\src\app\docs\workflows\page.tsx
+  37:119  error  `'` can be escaped with `&apos;`, `&lsquo;`, `&#39;`, `&rsquo;`         react/no-unescaped-entities
+  64:184  error  Comments inside children section of tag should be placed inside braces  react/jsx-no-comment-textnodes
+
+D:\TreeMaster\web\src\app\quiz\page.tsx
+  4:16  warning  'X' is defined but never used  @typescript-eslint/no-unused-vars
+
+D:\TreeMaster\web\src\app\result\[id]\page.tsx
+  22:6  warning  React Hook useEffect has a missing dependency: 'loadTree'. Either include it or remove the dependency array       react-hooks/exhaustive-deps
+  44:6  warning  React Hook useEffect has a missing dependency: 'handleRewards'. Either include it or remove the dependency array  react-hooks/exhaustive-deps
+
+D:\TreeMaster\web\src\app\result\page.tsx
+  66:106  error  `'` can be escaped with `&apos;`, `&lsquo;`, `&#39;`, `&rsquo;`  react/no-unescaped-entities
+  66:109  error  `'` can be escaped with `&apos;`, `&lsquo;`, `&#39;`, `&rsquo;`  react/no-unescaped-entities
+
+D:\TreeMaster\web\src\app\scan\page.tsx
+  13:12  error  Parsing error: ',' expected
+
+D:\TreeMaster\web\src\app\tree\page.tsx
+  8:10  warning  'Button' is defined but never used  @typescript-eslint/no-unused-vars
+
+D:\TreeMaster\web\src\app\ui.stitch.tsx
+  1:0  error  Parsing error: Expression expected
+
+D:\TreeMaster\web\src\components\admin\admin-bottom-nav.tsx
+  16:34  warning  'activeTab' is assigned a value but never used  @typescript-eslint/no-unused-vars
+  16:59  warning  'onTabChange' is defined but never used         @typescript-eslint/no-unused-vars
+
+D:\TreeMaster\web\src\components\admin\admin-header.tsx
+   6:14  warning  'Settings' is defined but never used         @typescript-eslint/no-unused-vars
+   7:30  warning  'BarChart' is defined but never used         @typescript-eslint/no-unused-vars
+   7:40  warning  'Split' is defined but never used            @typescript-eslint/no-unused-vars
+  28:31  warning  'onMenuClick' is defined but never used      @typescript-eslint/no-unused-vars
+  29:9   warning  'router' is assigned a value but never used  @typescript-eslint/no-unused-vars
+
+D:\TreeMaster\web\src\components\admin\settings\api-sync-modal.tsx
+    2:10  warning  'Button' is defined but never used        @typescript-eslint/no-unused-vars
+    5:3   warning  'X' is defined but never used             @typescript-eslint/no-unused-vars
+   13:19  error    Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+   48:14  warning  'e' is defined but never used             @typescript-eslint/no-unused-vars
+  246:77  error    Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+
+D:\TreeMaster\web\src\components\admin\tree-list-item.tsx
+  64:43  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+
+D:\TreeMaster\web\src\components\docs\code-block.tsx
+  13:35  warning  'language' is assigned a value but never used  @typescript-eslint/no-unused-vars
+
+D:\TreeMaster\web\src\components\docs\sidebar.tsx
+  3:10  warning  'useState' is defined but never used  @typescript-eslint/no-unused-vars
+
+D:\TreeMaster\web\src\components\layout\header\components\donate-dialog.tsx
+   6:41  warning  'User' is defined but never used                                                                                                                                                                                                                                                         @typescript-eslint/no-unused-vars
+  27:30  error    `'` can be escaped with `&apos;`, `&lsquo;`, `&#39;`, `&rsquo;`                                                                                                                                                                                                                          react/no-unescaped-entities
+  74:33  warning  Using `<img>` could result in slower LCP and higher bandwidth. Consider using `<Image />` from `next/image` or a custom image loader to automatically optimize images. This may incur additional usage or cost from your provider. See: https://nextjs.org/docs/messages/no-img-element  @next/next/no-img-element
+
+D:\TreeMaster\web\src\components\layout\header\components\mobile-menu.tsx
+  40:9  error  Error: Calling setState synchronously within an effect can trigger cascading renders
+
+Effects are intended to synchronize state between React and external systems such as manually updating the DOM, state management libraries, or other platform APIs. In general, the body of an effect should do one or both of the following:
+* Update external systems with the latest state from React.
+* Subscribe for updates from some external system, calling setState in a callback function when external state changes.
+
+Calling setState synchronously within an effect body causes cascading renders that can hurt performance, and is not recommended. (https://react.dev/learn/you-might-not-need-an-effect).
+
+D:\TreeMaster\web\src\components\layout\header\components\mobile-menu.tsx:40:9
+  38 |     // Close menu when route changes
+  39 |     useEffect(() => {
+> 40 |         setIsOpen(false);
+     |         ^^^^^^^^^ Avoid calling setState() directly within an effect
+  41 |     }, [pathname]);
+  42 |
+  43 |     return (  react-hooks/set-state-in-effect
+
+D:\TreeMaster\web\src\components\layout\header\components\theme-toggle.tsx
+  12:9  error  Error: Calling setState synchronously within an effect can trigger cascading renders
+
+Effects are intended to synchronize state between React and external systems such as manually updating the DOM, state management libraries, or other platform APIs. In general, the body of an effect should do one or both of the following:
+* Update external systems with the latest state from React.
+* Subscribe for updates from some external system, calling setState in a callback function when external state changes.
+
+Calling setState synchronously within an effect body causes cascading renders that can hurt performance, and is not recommended. (https://react.dev/learn/you-might-not-need-an-effect).
+
+D:\TreeMaster\web\src\components\layout\header\components\theme-toggle.tsx:12:9
+  10 |
+  11 |     useEffect(() => {
+> 12 |         setMounted(true);
+     |         ^^^^^^^^^^ Avoid calling setState() directly within an effect
+  13 |     }, []);
+  14 |
+  15 |     if (!mounted) {  react-hooks/set-state-in-effect
+
+D:\TreeMaster\web\src\components\ui\command.tsx
+  154:25  warning  'className' is defined but never used  @typescript-eslint/no-unused-vars
+
+D:\TreeMaster\web\src\components\ui\confusion-modal.tsx
+   4:8   warning  'ReactPortal' is defined but never used        @typescript-eslint/no-unused-vars
+   6:10  warning  'X' is defined but never used                  @typescript-eslint/no-unused-vars
+  16:9   warning  'modalRef' is assigned a value but never used  @typescript-eslint/no-unused-vars
+
+D:\TreeMaster\web\src\components\ui\drawer.tsx
+   4:10  warning  'cn' is defined but never used                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  @typescript-eslint/no-unused-vars
+   6:10  warning  'Menu' is defined but never used                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                @typescript-eslint/no-unused-vars
+   6:58  warning  'CheckCircle' is defined but never used                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         @typescript-eslint/no-unused-vars
+   6:71  warning  'Circle' is defined but never used                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              @typescript-eslint/no-unused-vars
+  30:7   error    Error: Cannot access variable before it is declared
+
+`fetchData` is accessed before it is declared, which prevents the earlier access from updating when this value changes over time.
+
+D:\TreeMaster\web\src\components\ui\drawer.tsx:30:7
+  28 |     if (isOpen) {
+  29 |       document.body.style.overflow = 'hidden';
+> 30 |       fetchData();
+     |       ^^^^^^^^^ `fetchData` accessed before it is declared
+  31 |     } else {
+  32 |       document.body.style.overflow = 'unset';
+  33 |     }
+
+D:\TreeMaster\web\src\components\ui\drawer.tsx:37:3
+  35 |   }, [isOpen, userInfo]);
+  36 |
+> 37 |   const fetchData = async () => {
+     |   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+> 38 |      try {
+     | ^^^^^^^^^^
+> 39 |          const trees = await TreeService.getAllTrees();
+     ??     | ^^^^^^^^^^
+> 56 |      }
+     | ^^^^^^^^^^
+> 57 |   };
+     | ^^^^^ `fetchData` is declared here
+  58 |
+  59 |   if (!isOpen) return null;
+  60 |  react-hooks/immutability
+  35:6   warning  React Hook React.useEffect has a missing dependency: 'fetchData'. Either include it or remove the dependency array                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              react-hooks/exhaustive-deps
+  40:14  error    'studiedIds' is never reassigned. Use 'const' instead                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           prefer-const
+  44:38  error    Unexpected any. Specify a different type                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        @typescript-eslint/no-explicit-any
+
+D:\TreeMaster\web\src\components\ui\input.tsx
+  4:18  error  An interface declaring no members is equivalent to its supertype  @typescript-eslint/no-empty-object-type
+
+D:\TreeMaster\web\src\components\ui\sheet.tsx
+  35:3  warning  'className' is defined but never used  @typescript-eslint/no-unused-vars
+
+D:\TreeMaster\web\src\components\ui\sidebar.tsx
+  628:26  error  Error: Cannot call impure function during render
+
+`Math.random` is an impure function. Calling an impure function can produce unstable results that update unpredictably when the component happens to re-render. (https://react.dev/reference/rules/components-and-hooks-must-be-pure#components-and-hooks-must-be-idempotent).
+
+D:\TreeMaster\web\src\components\ui\sidebar.tsx:628:26
+  626 |   // Random width between 50 to 90%.
+  627 |   const width = React.useMemo(() => {
+> 628 |     return `${Math.floor(Math.random() * 40) + 50}%`;
+      |                          ^^^^^^^^^^^^^ Cannot call impure function
+  629 |   }, []);
+  630 |
+  631 |   return (  react-hooks/purity
+
+D:\TreeMaster\web\src\components\ui\user-onboarding-modal.tsx
+  68:21  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+
+D:\TreeMaster\web\src\lib\tree-service.ts
+    2:54  warning  'ConfusionGroup' is defined but never used  @typescript-eslint/no-unused-vars
+    2:70  warning  'ExpertTip' is defined but never used       @typescript-eslint/no-unused-vars
+   89:39  error    Unexpected any. Specify a different type    @typescript-eslint/no-explicit-any
+  116:43  error    Unexpected any. Specify a different type    @typescript-eslint/no-explicit-any
+  165:41  error    Unexpected any. Specify a different type    @typescript-eslint/no-explicit-any
+  185:37  error    Unexpected any. Specify a different type    @typescript-eslint/no-explicit-any
+  196:39  error    Unexpected any. Specify a different type    @typescript-eslint/no-explicit-any
+  196:51  error    Unexpected any. Specify a different type    @typescript-eslint/no-explicit-any
+  196:64  error    Unexpected any. Specify a different type    @typescript-eslint/no-explicit-any
+
+D:\TreeMaster\web\src\lib\user-service.ts
+  18:22  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+
+D:\TreeMaster\web\src\lib\utils.ts
+  1:13  warning  'React' is defined but never used  @typescript-eslint/no-unused-vars
+
+D:\TreeMaster\web\src\types\db.ts
+  76:11  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+
+??94 problems (39 errors, 55 warnings)
+  1 error and 0 warnings potentially fixable with the `--fix` option.
+

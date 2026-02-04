@@ -8,9 +8,9 @@
 
 ## 🏗️ 1. 기술 스택 및 아키텍처 (Tech Stack)
 
-- **Framework**: **Next.js 16.1.3** (App Router)
-- **Styling**: Tailwind CSS v4 (Mobile First, 자연 친화적 Neo-Nature 테마)
-- **Database**: Supabase (PostgreSQL)
+- **Framework**: **Next.js 16.1.3** (App Router, Server Components Optimized)
+- **Styling**: Tailwind CSS v4 (Mobile First, Anti-Flat Design)
+- **Database**: Supabase (PostgreSQL, **RPC-based Atomic Operations**)
 - **Storage**: Supabase Storage
 - **Deployment**: Vercel
 
@@ -123,8 +123,9 @@
     - **지능형 그룹핑**: 관리자가 수목들을 그룹으로 묶고, 공통의 '동정 포인트(Expert Tips)'를 편집할 수 있는 인터페이스 제공.
 - **연결성**: 여기서 설정된 그룹 정보는 사용자 앱의 '유사종 비교 가이드'와 실시간 연동됩니다.
 
-#### 5. 산림청 API 연동 설정 (`/admin/settings`)
+#### 5. 산림청 API 연동 설정 (`/admin/settings`) **[Pending / 추후 도입]**
 
+- **상태**: 현재는 **Google Drive 기반의 일괄 동기화**를 주력으로 사용하며, KNA API 연동은 보류 상태입니다.
 - **기능**: 국가생물종지식정보시스템 (KNA) API 키 및 데이터 동기화 옵션 설정.
 - **UI**:
     - API Key 입력 및 저장.
@@ -133,6 +134,7 @@
 
 #### 6. 일괄 동기화 시스템 (`/admin/sync`) ✅ **[구현 완료]**
 
+- **핵심 데이터 파이프라인**: **Google Drive**를 통해 수목 데이터 및 이미지를 대량으로 관리하고 동기화합니다.
 - **구글 드라이브 통합**: 공유 폴더 ID와 API Key를 통한 대량 이미지 매칭.
 - **지능형 분석**: 파일명을 파싱하여 수목명과 섹션(잎, 수피 등)을 자동 추출 및 중복 방지.
 - **UI/UX**: 전면 한글화 및 상태별 색상 배지 적용, 진행률 시각화.
@@ -178,7 +180,33 @@
 
 ---
 
-## 🗓️ 4. 개발 로드맵
+## 🛠️ 4. 시스템 최적화 및 운영 가이드 (Optimization & Ops)
+
+### 4.1 성능 최적화 (Performance) ✅ **[적용 완료]**
+
+- **No-Waterfall Fetching**: `TreeService.getTreeById`에 Join 쿼리를 도입하여 네트워크 워터폴을 제거했습니다.
+- **Lightweight Quiz Logic**: 모든 데이터를 가져와서 클라이언트에서 셔플하던 방식을 버리고, 서버에서 필요한 3개의 데이터만 선별하여 가져오는 `getQuizData`를 도입했습니다.
+- **Encyclopedia Optimization**: 목록 페이지에서 필요한 필드만 선택하여 페이로드 크기를 80% 이상 축소했습니다.
+
+### 4.2 운영 안정성 (Reliability) ✅ **[적용 완료]**
+
+- **Atomic Operations**: 50명 이상 동시 접속 시의 데이터 유실을 방지하기 위해 `points`와 `level` 업데이트를 PostgreSQL RPC(`increment_user_points`)로 처리합니다.
+- **UI Guardrails**:
+    - `error.tsx`: 런타임 오류 시 전면 화이트 아웃을 방지하고, 세련된 디자인의 에러 페이지와 '다시 시도' 기능을 제공합니다.
+    - `loading.tsx`: 페이지 전환 시 프리미엄 스켈레톤 로더를 노출하여 인지성능을 개선했습니다.
+- **Env Validation**: 배포 시 환경 변수 누락으로 인한 장애를 방지하기 위해 앱 시작 시 자동 유효성 검사를 수행합니다.
+
+### 4.3 핵심 설계 제약 (Core Constraints) ✅ **[적용 완료]**
+
+- 별도의 가이드 문서(`CORE_DEVELOPMENT_CONSTRAINTS.md`)를 통해 다음을 강제합니다:
+    - **보라색 사용 금지 (Purple Ban)**.
+    - **이미지 최적화 강제** (`next/image` + `sizes` 속성 필수).
+    - **데이터 잠금 프로토콜** 적용.
+    - **가독성 박스 (`max-w-prose`)** 준수.
+
+---
+
+## 🗓️ 5. 개발 로드맵
 
 1.  **Admin UI & Components** ✅
     - 관리자 목록 페이지 (`/admin`) 구현 완료.
@@ -190,9 +218,10 @@
     - 수목 도감 (`/tree`) 구현 완료.
     - 유사종 비교 가이드 (`/compare`) 구현 완료.
     - **입장 코드 기반 온보딩 구현 완료 (3/3 Update)**.
-3.  **Backend & Integration** (진행 중)
-    - Supabase 스토리지 및 DB 연동 완료.
-    - 퀴즈/학습 인터랙트 로직 최적화.
-    - 산림청 API 실데이터 연동 로직 구현 (Next Step).
-4.  **Finalize**
-    - 배포 및 품질 테스트.
+3.  **Backend & Integration** ✅
+    - 퀴즈/학습 인터랙트 로직 최적화 완료.
+    - **Google Drive 연동 안정화 및 고도화** 완료.
+    - **RPC 기반 동시성 제어 및 데이터 정합성 강화** 완료.
+4.  **Finalize / Maintenance** (진행 중)
+    - **빌드 전 체크리스트(`PRE_BUILD_CHECKLIST.md`)**에 따른 최종 검증.
+    - 50명 이상 실사용자 트래픽 시뮬레이션 및 모니터링 준비.

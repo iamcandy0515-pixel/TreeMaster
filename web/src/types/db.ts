@@ -29,7 +29,7 @@ export interface TreeSection {
 // Frontend utility type combining Tree and its Sections
 export interface TreeDetail extends Tree {
   sections: {
-    [key in SectionType]?: TreeSection;
+    [key in SectionType]?: Partial<TreeSection>;
   };
 }
 

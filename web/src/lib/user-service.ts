@@ -2,9 +2,8 @@ import { supabase } from './supabase';
 import { User, UserProgress } from '@/types/db';
 
 export const UserService = {
-  // 1. Get or Create User by Phone
+  // 1. Get or Create User (Registration logic)
   async getOrCreateUser(phone: string, name: string, email: string): Promise<User> {
-    // Check if user exists
     const { data: existingUser, error: fetchError } = await supabase
       .from('users')
       .select('*')
@@ -14,12 +13,16 @@ export const UserService = {
     if (fetchError) throw fetchError;
 
     if (existingUser) {
-      // Update login time
-      const updates: any = { 
+      // Existing user found - check status
+      if (existingUser.status === 'rejected') {
+        throw new Error('접근이 거부된 사용자입니다. 관리자에게 문의하세요.');
+      }
+
+      // Update login info but keep existing status
+      const updates: Partial<User> = { 
         last_login_at: new Date().toISOString(),
-        name: name,
-        email: email,
-        status: 'approved' // Force approve on valid login
+        name: name || existingUser.name,
+        email: email || existingUser.email
       };
       
       const { data: updatedUser, error: updateError } = await supabase
@@ -32,7 +35,7 @@ export const UserService = {
       if (updateError) throw updateError;
       return updatedUser as User;
     } else {
-      // Create new user
+      // Create new user (Defaults to 'pending' as per DB schema)
       const { data: newUser, error: insertError } = await supabase
         .from('users')
         .insert({
@@ -41,7 +44,7 @@ export const UserService = {
           email,
           level: 1,
           points: 0,
-          status: 'approved' // Force approve on valid login
+          status: 'approved' // [Note] For now auto-approving on registration, or keep 'pending' if Admin review needed
         })
         .select()
         .single();
@@ -49,6 +52,39 @@ export const UserService = {
       if (insertError) throw insertError;
       return newUser as User;
     }
+  },
+
+  // 1-1. Login check for returning users (Phone only)
+  async login(phone: string): Promise<User> {
+    const { data: user, error: fetchError } = await supabase
+      .from('users')
+      .select('*')
+      .eq('phone', phone)
+      .maybeSingle();
+
+    if (fetchError) throw fetchError;
+    
+    if (!user) {
+      throw new Error('등록되지 않은 번호입니다. 신규 입장을 이용해주세요.');
+    }
+
+    if (user.status !== 'approved') {
+      const msg = user.status === 'rejected' 
+        ? '접근이 거부된 사용자입니다.' 
+        : '승인 대기 중인 사용자입니다. 관리자에게 문의하세요.';
+      throw new Error(msg);
+    }
+
+    // Update last login
+    const { data: updatedUser, error: updateError } = await supabase
+      .from('users')
+      .update({ last_login_at: new Date().toISOString() })
+      .eq('id', user.id)
+      .select()
+      .single();
+
+    if (updateError) throw updateError;
+    return updatedUser as User;
   },
 
   // 2. Get User Profile
@@ -63,26 +99,13 @@ export const UserService = {
     return data as User;
   },
 
-  // 3. Add Points & Level Up Logic
+  // 3. Add Points & Level Up Logic (Atomic via RPC)
   async addPoints(userId: string, amount: number) {
-    // Get current points
-    const user = await this.getUser(userId);
-    if (!user) throw new Error("User not found");
-
-    const newPoints = user.points + amount;
-    // Simple Level logic: Level 1 -> 2 (100pts), Level 2 -> 3 (300pts)...
-    // Let's say Level = floor(points / 100) + 1
-    const newLevel = Math.floor(newPoints / 100) + 1;
-
     const { data, error } = await supabase
-      .from('users')
-      .update({ 
-        points: newPoints,
-        level: newLevel
-      })
-      .eq('id', userId)
-      .select()
-      .single();
+      .rpc('increment_user_points', { 
+        user_id_param: userId, 
+        amount_param: amount 
+      });
 
     if (error) throw error;
     return data as User;
@@ -157,5 +180,51 @@ export const UserService = {
     
     if (error) throw error;
     return data as User;
+  },
+
+  // 10. Get User Stats (Based on Trees)
+  async getUserStats(userId: string) {
+    // 1. Get total published trees count
+    const { count: totalTrees } = await supabase
+      .from('trees')
+      .select('*', { count: 'exact', head: true })
+      .eq('status', 'published');
+
+    // 2. Get user progress records
+    const { data: progress, error } = await supabase
+      .from('user_progress')
+      .select('quiz_correct')
+      .eq('user_id', userId);
+
+    if (error) throw error;
+
+    const attempted = progress?.length || 0;
+    const correct = progress?.filter(p => p.quiz_correct === true).length || 0;
+    const wrong = attempted - correct;
+
+    return {
+      total: totalTrees || 0,
+      attempted,
+      correct,
+      wrong
+    };
+  },
+
+  // 9. Admin: Get Users with Progress Summary
+  async getAllUsersWithProgress() {
+    const { data, error } = await supabase
+      .from('users')
+      .select(`
+        *,
+        progress:user_progress(count)
+      `)
+      .order('created_at', { ascending: false });
+    
+    if (error) throw error;
+
+    return data.map(u => ({
+      ...u,
+      studiedCount: u.progress?.[0]?.count || 0
+    }));
   }
 };

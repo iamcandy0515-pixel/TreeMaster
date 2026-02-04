@@ -3,14 +3,31 @@ import { supabase } from './supabase';
 export const SettingsService = {
   // 1. Verify Code (Secure)
   async verifyAccessCode(code: string): Promise<boolean> {
-    const { data, error } = await supabase
-      .rpc('verify_access_code', { input_code: code });
-    
-    if (error) {
-        console.error("Verification failed", error);
+    try {
+        // 1. Try RPC first (Secure)
+        const { data, error } = await supabase
+          .rpc('verify_access_code', { input_code: code });
+        
+        if (!error) return data as boolean;
+
+        // 2. Fallback to direct query if RPC fails (e.g. function missing in some environments)
+        console.warn("RPC failed, falling back to direct query", error);
+        const { data: setting, error: queryError } = await supabase
+          .from('app_settings')
+          .select('value')
+          .eq('key', 'access_code')
+          .maybeSingle();
+
+        if (queryError) {
+          console.error("Direct query also failed:", JSON.stringify(queryError, null, 2));
+          return false;
+        }
+
+        return setting?.value?.toUpperCase() === code.toUpperCase();
+    } catch (err) {
+        console.error("Verification system error", err);
         return false;
     }
-    return data as boolean;
   },
 
   // 2. Generic Get Setting

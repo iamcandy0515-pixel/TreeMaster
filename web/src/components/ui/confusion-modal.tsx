@@ -74,11 +74,12 @@ export function ConfusionModal({ isOpen, onClose }: ConfusionModalProps) {
                     </h3>
                     <div className="grid grid-cols-2 gap-3">
                         <div className="space-y-2">
-                            <div className="aspect-square rounded-xl bg-white/5 overflow-hidden relative">
+                            <div className="aspect-video rounded-xl bg-white/5 overflow-hidden relative">
                                 <Image
                                     src="https://placehold.co/200x200/2a4a35/FFF?text=Soft+Green"
                                     alt="Pine Leaf"
                                     fill
+                                    sizes="(max-width: 768px) 50vw, 200px"
                                     className="object-cover"
                                 />
                             </div>
@@ -87,11 +88,12 @@ export function ConfusionModal({ isOpen, onClose }: ConfusionModalProps) {
                             </p>
                         </div>
                         <div className="space-y-2">
-                            <div className="aspect-square rounded-xl bg-white/5 overflow-hidden relative">
+                            <div className="aspect-video rounded-xl bg-white/5 overflow-hidden relative">
                                 <Image
                                     src="https://placehold.co/200x200/172e20/FFF?text=Stiff+Dark"
                                     alt="Black Pine Leaf"
                                     fill
+                                    sizes="(max-width: 768px) 50vw, 200px"
                                     className="object-cover"
                                 />
                             </div>
@@ -115,6 +117,7 @@ export function ConfusionModal({ isOpen, onClose }: ConfusionModalProps) {
                                     src="https://placehold.co/300x160/8b4513/FFF?text=Red+Bark"
                                     alt="Pine Bark"
                                     fill
+                                    sizes="(max-width: 768px) 50vw, 200px"
                                     className="object-cover"
                                 />
                             </div>
@@ -128,6 +131,7 @@ export function ConfusionModal({ isOpen, onClose }: ConfusionModalProps) {
                                     src="https://placehold.co/300x160/222/FFF?text=Black+Bark"
                                     alt="Black Pine Bark"
                                     fill
+                                    sizes="(max-width: 768px) 50vw, 200px"
                                     className="object-cover"
                                 />
                             </div>

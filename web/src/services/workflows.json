@@ -1,0 +1,4 @@
+[
+  { "command": "/orchestrate", "description": "Multi-agent coordination" },
+  { "command": "/deploy", "description": "Production release process" }
+]

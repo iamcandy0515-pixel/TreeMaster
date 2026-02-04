@@ -1,25 +1,18 @@
 import * as React from "react"
-import { cn } from "@/lib/utils"
 import { Search } from "lucide-react"
+import { cn } from "@/lib/utils"
+import { Input } from "./input"
 
-export interface SearchInputProps
-  extends React.InputHTMLAttributes<HTMLInputElement> {
-  containerClassName?: string;
-}
+export interface SearchInputProps extends React.InputHTMLAttributes<HTMLInputElement> {}
 
 const SearchInput = React.forwardRef<HTMLInputElement, SearchInputProps>(
-  ({ className, containerClassName, ...props }, ref) => {
+  ({ className, ...props }, ref) => {
     return (
-      <div className={cn(
-        "flex w-full items-center rounded-xl bg-white/5 border border-white/10 backdrop-blur-md focus-within:ring-1 focus-within:ring-[#c4f20d] transition-all",
-        containerClassName
-      )}>
-        <div className="flex h-full items-center justify-center pl-4 text-white/60">
-          <Search className="size-5" />
-        </div>
-        <input
+      <div className="relative group w-full">
+        <Search className="absolute left-4 top-1/2 -translate-y-1/2 size-4 text-white/20 group-focus-within:text-[#c4f20d] transition-colors duration-300" />
+        <Input
           className={cn(
-            "flex h-12 w-full bg-transparent px-3 text-base text-white placeholder:text-white/40 focus:outline-none disabled:cursor-not-allowed disabled:opacity-50",
+            "pl-11 bg-white/[0.03] border-white/5 hover:bg-white/[0.07] focus:bg-black/40 focus:border-[#c4f20d]/30 text-white rounded-2xl h-12 transition-all duration-300",
             className
           )}
           ref={ref}

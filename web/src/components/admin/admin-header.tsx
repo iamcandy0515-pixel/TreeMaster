@@ -33,8 +33,8 @@ export function AdminHeader({ onMenuClick, title = "Tree Master" }: AdminHeaderP
     { label: '수목 관리', href: '/admin', icon: Trees },
     { label: '사용자/입장 관리', href: '/admin/users', icon: User },
     { label: '혼돈하기 쉬운 수목', href: '/admin/confusion', icon: ArrowLeftRight },
-    { label: '일괄 동기화', href: '/admin/sync', icon: RefreshCw },
-    { label: '산림청 API 연동', href: '/admin/settings', icon: Settings },
+    { label: '데이터 동기화', href: '/admin/sync', icon: RefreshCw },
+    // { label: '산림청 API 연동', href: '/admin/settings', icon: Settings }, // Pending
   ];
 
   return (

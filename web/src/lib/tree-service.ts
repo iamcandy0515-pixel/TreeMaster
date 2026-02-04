@@ -1,92 +1,173 @@
 import { supabase } from './supabase';
 import { Tree, TreeDetail, TreeSection, SectionType, ConfusionGroup, ExpertTip } from '@/types/db';
 
+// Explicit column lists to avoid schema cache issues
+// Minimal columns to ensure stability (removed description, status, dates)
+const TREE_COLS = 'id, name, scientific_name, main_image_url';
+const SECTION_COLS = 'id, tree_id, section_type, image_url, content, is_enabled';
+
 export const TreeService = {
   // 1. Fetch all trees for admin list
   async getAllTrees() {
     const { data, error } = await supabase
       .from('trees')
-      .select('*')
+      .select(TREE_COLS)
       .order('created_at', { ascending: false });
     
     if (error) throw error;
     return data as Tree[];
   },
 
-  // 2. Fetch single tree with details
-  async getTreeById(id: string): Promise<TreeDetail | null> {
-    const { data: tree, error: treeError } = await supabase
+  // 1.0 Fetch tree statistics for admin dashboard
+  async getTreeStats() {
+    const { data, error } = await supabase
       .from('trees')
-      .select('*')
-      .eq('id', id)
-      .single();
+      .select('status');
+    
+    if (error) throw error;
 
-    if (treeError) throw treeError;
-    if (!tree) return null;
+    const total = data ? data.length : 0;
+    const published = data ? data.filter(t => t.status === 'published').length : 0;
+    const draft = data ? data.filter(t => t.status === 'draft').length : 0;
+    const archived = data ? data.filter(t => t.status === 'archived').length : 0;
 
-    const { data: sections, error: sectionsError } = await supabase
-      .from('tree_sections')
-      .select('*')
-      .eq('tree_id', id);
+    return { total, published, draft, archived };
+  },
 
-    if (sectionsError) throw sectionsError;
+  // 1.0.1 Fetch tree by name with all its sections
+  async getTreeByName(name: string): Promise<TreeDetail | null> {
+    const { data, error } = await supabase
+      .from('trees')
+      .select(`${TREE_COLS}, sections:tree_sections(${SECTION_COLS})`)
+      .ilike('name', `%${name}%`)
+      .maybeSingle();
 
-    // Transform sections array to object map
+    if (error) throw error;
+    if (!data) return null;
+
     const sectionsMap: TreeDetail['sections'] = {};
-    sections?.forEach((sec) => {
+    (data as any).sections?.forEach((sec: any) => {
       sectionsMap[sec.section_type as SectionType] = sec as TreeSection;
     });
 
-    return { ...tree, sections: sectionsMap };
+    return { ...data, sections: sectionsMap } as TreeDetail;
+  },
+
+  // 1.1 Fetch lightweight tree list for encyclopedia
+  async getTreesForList() {
+    const { data, error } = await supabase
+      .from('trees')
+      .select('id, name, scientific_name, main_image_url, status')
+      .eq('status', 'published')
+      .order('name', { ascending: true });
+    
+    if (error) throw error;
+    return data as Tree[];
+  },
+
+  // 2. Fetch single tree with details in a single query (Join)
+  async getTreeById(id: string): Promise<TreeDetail | null> {
+    const { data, error } = await supabase
+      .from('trees')
+      .select(`${TREE_COLS}, sections:tree_sections(${SECTION_COLS})`)
+      .eq('id', id)
+      .single();
+
+    if (error) throw error;
+    if (!data) return null;
+
+    // Transform sections array to object map
+    const sectionsMap: TreeDetail['sections'] = {};
+    (data as any).sections?.forEach((sec: any) => {
+      sectionsMap[sec.section_type as SectionType] = sec as TreeSection;
+    });
+
+    return { ...data, sections: sectionsMap } as TreeDetail;
+  },
+
+  // 2.1 Fetch efficient quiz data (Target + Distractors)
+  async getQuizData(targetId?: string): Promise<{ quizTree: TreeDetail; options: Tree[] }> {
+    // 1. Fetch Target (Random if no ID)
+    let target: any;
+    if (targetId) {
+      const { data, error } = await supabase.from('trees').select(`${TREE_COLS}, sections:tree_sections(${SECTION_COLS})`).eq('id', targetId).single();
+      if (error) throw error;
+      target = data;
+    } else {
+      // Get a random active tree
+      const { data: countData } = await supabase.from('trees').select('id', { count: 'exact' }).eq('status', 'published');
+      const count = countData?.length || 0;
+      if (count < 2) throw new Error("데이터가 부족합니다.");
+      
+      const randomIndex = Math.floor(Math.random() * count);
+      const { data, error } = await supabase.from('trees').select(`${TREE_COLS}, sections:tree_sections(${SECTION_COLS})`).eq('status', 'published').range(randomIndex, randomIndex).single();
+      if (error) throw error;
+      target = data;
+    }
+
+    // 2. Fetch Distractors (2 random names/ids)
+    const { data: distractors, error: dError } = await supabase
+      .from('trees')
+      .select('id, name, scientific_name, status')
+      .neq('id', target.id)
+      .eq('status', 'published')
+      .limit(5); // Get a small pool to shuffle on client
+    
+    if (dError) throw dError;
+
+    // Map correctly to TreeDetail for the target
+    const sectionsMap: TreeDetail['sections'] = {};
+    target.sections?.forEach((sec: any) => {
+      sectionsMap[sec.section_type as SectionType] = sec as TreeSection;
+    });
+
+    const quizTree = { ...target, sections: sectionsMap } as TreeDetail;
+    const options = [target as Tree, ...distractors.slice(0, 2) as Tree[]];
+
+    return { quizTree, options };
   },
 
   // 3. Create or Update Tree Basic Info
   // 3. Create or Update Tree Basic Info
-  async saveTree(treeData: Partial<Tree>) {
-    // Check for lock before updating
-    // We check if an existing record matches the ID or Name
-    if (treeData.id || treeData.name) {
-       let query = supabase.from('trees').select('id, is_locked, name');
-       
-       if (treeData.id) query = query.eq('id', treeData.id);
-       else if (treeData.name) query = query.eq('name', treeData.name);
-       
-       const { data: existing } = await query.maybeSingle();
+  async saveTree(treeData: Partial<Tree>): Promise<Tree> {
+    // Note: Lock check removed as 'is_locked' column does not exist in current schema.
+    
+    // Switch to UPDATE for existing items to avoid 400 errors on required fields (like 'name') during Upsert validation
+    if (treeData.id) {
+        const { data, error } = await supabase
+          .from('trees')
+          .update(treeData)
+          .eq('id', treeData.id)
+          .select()
+          .single();
+        
+        if (error) throw error;
+        return data as Tree;
+    } else {
+        const { data, error } = await supabase
+          .from('trees')
+          .upsert(treeData)
+          .select()
+          .single();
 
-       if (existing && existing.is_locked) {
-          // If locked, allow update ONLY if we are explicitly unlocking
-          if (treeData.is_locked !== false) {
-             throw new Error(`🔒 [${existing.name}]은(는) 잠금 상태입니다. 수정하려면 잠금을 해제하세요.`);
-          }
-       }
+        if (error) throw error;
+        return data as Tree;
     }
-
-    const { data, error } = await supabase
-      .from('trees')
-      .upsert(treeData)
-      .select()
-      .single();
-
-    if (error) throw error;
-    return data as Tree;
   },
 
   // 4. Create or Update Section
   async saveSection(sectionData: Partial<TreeSection>) {
-    const { data, error } = await supabase
+    const { error } = await supabase
       .from('tree_sections')
-      .upsert(sectionData, { onConflict: 'tree_id, section_type' })
-      .select()
-      .single();
+      .upsert(sectionData, { onConflict: 'tree_id, section_type' });
 
     if (error) throw error;
-    return data as TreeSection;
   },
 
   // --- Offline Mode Support ---
 
   // 1. Save Draft to LocalStorage
-  saveOfflineDraft(key: string, data: any) {
+  saveOfflineDraft(key: string, data: Partial<TreeDetail> | Record<string, unknown>) {
     if (typeof window === 'undefined') return;
     const drafts = JSON.parse(localStorage.getItem('tree_drafts') || '{}');
     drafts[key] = {
@@ -128,21 +209,43 @@ export const TreeService = {
 
   // --- Storage ---
   async uploadImage(file: File): Promise<string> {
-    const fileExt = file.name.split('.').pop();
-    const fileName = `${Math.random().toString(36).substring(2, 10)}-${Date.now()}.${fileExt}`;
+    const fileExt = file.name.split('.').pop() || 'webp';
+    
+    // 1. Try with the requested name first
+    const safeBaseName = file.name
+        .replace(`.${fileExt}`, '')
+        .replace(/\s+/g, '_')
+        .replace(/[^\wㄱ-ㅎㅏ-ㅣ가-힣.-]/g, '');
+        
+    const fileName = `${safeBaseName}.${fileExt}`;
     const filePath = `trees/${fileName}`;
 
-    const { error: uploadError } = await supabase.storage
-      .from('tree-images')
-      .upload(filePath, file);
+    try {
+      const { error: uploadError } = await supabase.storage
+        .from('tree-images')
+        .upload(filePath, file, { upsert: true });
 
-    if (uploadError) throw uploadError;
+      if (uploadError) throw uploadError;
 
-    const { data } = supabase.storage
-      .from('tree-images')
-      .getPublicUrl(filePath);
+      const { data } = supabase.storage
+        .from('tree-images')
+        .getPublicUrl(filePath);
 
-    return data.publicUrl;
+      return data.publicUrl;
+    } catch (error: any) {
+      // 2. Fallback to a clean technical ID for ANY error (including 400 Bad Request for filenames)
+      console.warn("Upload with original name failed, retrying with safe name...", error);
+      
+      const techPath = `trees/img_${Date.now()}_${Math.random().toString(36).substring(2, 7)}.${fileExt}`;
+      const { error: techError } = await supabase.storage
+        .from('tree-images')
+        .upload(techPath, file, { upsert: true });
+      
+      if (techError) throw techError;
+      
+      const { data } = supabase.storage.from('tree-images').getPublicUrl(techPath);
+      return data.publicUrl;
+    }
   },
 
   // --- Confusion Groups ---

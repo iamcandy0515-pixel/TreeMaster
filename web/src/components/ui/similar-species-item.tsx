@@ -19,6 +19,7 @@ export function SimilarSpeciesItem({ name, description, imageUrl, onClick }: Sim
             src={imageUrl} 
             alt={name}
             fill
+            sizes="100px"
             className="object-cover"
          />
       </div>

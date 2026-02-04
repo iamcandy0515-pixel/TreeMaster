@@ -1,0 +1,4 @@
+[
+  { "name": "clean-code", "description": "Ensures code quality", "category": "TypeScript/JavaScript" },
+  { "name": "frontend-design", "description": "Expert in UI/UX", "category": "Frontend & UI" }
+]

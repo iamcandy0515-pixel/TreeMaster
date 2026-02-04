@@ -1,0 +1,36 @@
+﻿
+[UX AUDIT] 104 files checked
+--------------------------------------------------
+[!] ISSUES (14):
+  - [Color] .\web\src\app\docs\page.tsx: PURPLE DETECTED ('purple'). Banned by Maestro rules. Use Teal/Cyan/Emerald instead.
+  - [Cognitive Load] .\web\src\components\admin\tree-list-item.tsx: Form inputs without labels. Use <label> for accessibility and clarity.
+  - [Hick's Law] .\web\src\components\layout\footer\index.tsx: 18 nav items (Max 7)
+  - [Color] .\web\src\components\layout\header\index.tsx: PURPLE DETECTED ('purple'). Banned by Maestro rules. Use Teal/Cyan/Emerald instead.
+  - [Cognitive Load] .\web\src\components\ui\alert.tsx: Form inputs without labels. Use <label> for accessibility and clarity.
+  - [Cognitive Load] .\web\src\components\ui\autocomplete.tsx: Form inputs without labels. Use <label> for accessibility and clarity.
+  - [Cognitive Load] .\web\src\components\ui\card.tsx: Form inputs without labels. Use <label> for accessibility and clarity.
+  - [Cognitive Load] .\web\src\components\ui\empty.tsx: Form inputs without labels. Use <label> for accessibility and clarity.
+  - [Cognitive Load] .\web\src\components\ui\feature-card.tsx: Form inputs without labels. Use <label> for accessibility and clarity.
+  - [Cognitive Load] .\web\src\components\ui\form.tsx: Form inputs without labels. Use <label> for accessibility and clarity.
+  - [Cognitive Load] .\web\src\components\ui\input-group.tsx: Form inputs without labels. Use <label> for accessibility and clarity.
+  - [Cognitive Load] .\web\src\components\ui\preview-card.tsx: Form inputs without labels. Use <label> for accessibility and clarity.
+  - [Cognitive Load] .\web\src\components\ui\quiz-hint-card.tsx: Form inputs without labels. Use <label> for accessibility and clarity.
+  - [Cognitive Load] .\web\src\components\ui\toolbar.tsx: Form inputs without labels. Use <label> for accessibility and clarity.
+[*] WARNINGS (502):
+  - [Accessibility] .\web\src\app\globals.css: Animations found without prefers-reduced-motion check
+  - [Color] .\web\src\app\globals.css: 9 distinct colors. Consider 60-30-10 rule: dominant (60%), secondary (30%), accent (10%).
+  - [Color] .\web\src\app\globals.css: Color variables without HSL. Consider HSL for easier palette adjustment (Hue, Saturation, Lightness).
+  - [Fitts' Law] .\web\src\app\page.tsx: Small targets (< 44px)
+  - [Von Restorff] .\web\src\app\page.tsx: No primary CTA
+  - [Cognitive Load] .\web\src\app\page.tsx: High visual noise detected. Many colors and borders increase cognitive load.
+  - [Typography] .\web\src\app\page.tsx: No line length constraint (45-75ch). Use max-w-prose or max-w-[65ch].
+  - [Typography] .\web\src\app\page.tsx: Fixed font sizes without clamp(). Consider fluid typography: clamp(MIN, PREFERRED, MAX)
+  - [Typography] .\web\src\app\page.tsx: No h1 found. Each page should have one primary heading.
+  - [Visual] .\web\src\app\page.tsx: Flat design with no depth. Consider shadows or subtle gradients for hierarchy.
+  - [Color] .\web\src\app\page.tsx: 10 distinct colors. Consider 60-30-10 rule: dominant (60%), secondary (30%), accent (10%).
+  - [Color] .\web\src\app\page.tsx: Blue color in food context. Blue suppresses appetite; consider warm colors (red, orange, yellow).
+  - [Fitts' Law] .\web\src\app\ui.stitch.html: Small targets (< 44px)
+  - [Cognitive Load] .\web\src\app\ui.stitch.html: High visual noise detected. Many colors and borders increase cognitive load.
+  - [Typography] .\web\src\app\ui.stitch.html: No h1 found. Each page should have one primary heading.
+[+] PASSED CHECKS: 53
+STATUS: FAIL
